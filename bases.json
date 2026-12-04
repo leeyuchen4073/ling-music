@@ -1,0 +1,13 @@
+{
+  "updated": "2026-12-05",
+  "note": "灵雨播放器的接口清单。改这里就行，播放器启动时拉一次，24 小时缓存。search=false 的只出现在本地那排（搜索只认能搜的）。",
+  "bases": [
+    { "url": "https://api.qijieya.cn/meting/", "name": "秋叶", "search": true, "note": "有备案、自带网易云 VIP，整体偏慢（榜单 4.5s）" },
+    { "url": "https://meting.liveling.top/api", "name": "灵音", "search": true, "note": "最快（0.28s），但全局限流 60 次/分钟、搜索 300 次日" },
+    { "url": "https://api.kfjie.me/music", "name": "kfjie", "search": true, "note": "快（0.4s）、实测不限流，取链要带搜索给的 auth" },
+    { "url": "https://api.injahow.cn/meting/", "name": "injahow", "search": false, "note": "老站，慢（4.2s），不支持搜索" },
+    { "url": "https://meting.jmstrand.cn/", "name": "jmstrand", "search": false, "note": "榜单 3.2s，不支持搜索" },
+    { "url": "https://meting.jinghuashang.cn/", "name": "jinghua", "search": false, "note": "榜单 2.7s，不支持搜索" },
+    { "url": "https://api.moeyao.cn/meting/", "name": "moeyao", "search": false, "note": "榜单 0.9s，不支持搜索" }
+  ]
+}
