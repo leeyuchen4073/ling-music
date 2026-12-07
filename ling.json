@@ -30,18 +30,6 @@
       "url": "https://meting.jmstrand.cn/",
       "search": false,
       "via": "proxy"
-    },
-    {
-      "name": "jinghua",
-      "url": "https://meting.jinghuashang.cn/",
-      "search": false,
-      "via": "proxy"
-    },
-    {
-      "name": "moeyao",
-      "url": "https://api.moeyao.cn/meting/",
-      "search": false,
-      "via": "proxy"
     }
   ],
   "servers": [
