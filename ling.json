@@ -1,0 +1,109 @@
+{
+  "warningText": "接口都是公开的免费服务，改完刷新页面生效。",
+  "apis": [
+    {
+      "name": "秋叶",
+      "url": "https://api.qijieya.cn/meting/",
+      "search": true,
+      "via": "direct"
+    },
+    {
+      "name": "kfjie",
+      "url": "https://api.kfjie.me/music",
+      "search": true,
+      "via": "direct"
+    },
+    {
+      "name": "灵音",
+      "url": "https://meting.liveling.top/api",
+      "search": true,
+      "via": "direct"
+    },
+    {
+      "name": "injahow",
+      "url": "https://api.injahow.cn/meting/",
+      "search": false,
+      "via": "direct"
+    },
+    {
+      "name": "jmstrand",
+      "url": "https://meting.jmstrand.cn/",
+      "search": false,
+      "via": "proxy"
+    },
+    {
+      "name": "jinghua",
+      "url": "https://meting.jinghuashang.cn/",
+      "search": false,
+      "via": "proxy"
+    },
+    {
+      "name": "moeyao",
+      "url": "https://api.moeyao.cn/meting/",
+      "search": false,
+      "via": "proxy"
+    }
+  ],
+  "servers": [
+    {
+      "name": "网易",
+      "id": "netease"
+    },
+    {
+      "name": "QQ",
+      "id": "tencent"
+    },
+    {
+      "name": "酷狗",
+      "id": "kugou"
+    },
+    {
+      "name": "酷我",
+      "id": "kuwo"
+    },
+    {
+      "name": "酷狗",
+      "id": "migu"
+    }
+  ],
+  "charts": {
+    "netease": {
+      "how": "proxy",
+      "url": "https://music.163.com/api/toplist",
+      "list": "list",
+      "name": "name",
+      "id": "id",
+      "songs": {
+        "how": "meting",
+        "type": "playlist"
+      }
+    },
+    "tencent": {
+      "how": "jsonp",
+      "callback": "callback",
+      "url": "https://u.y.qq.com/cgi-bin/musicu.fcg?data=%7B%22comm%22%3A%7B%22ct%22%3A24%2C%22cv%22%3A0%7D%2C%22topList%22%3A%7B%22module%22%3A%22musicToplist.ToplistInfoServer%22%2C%22method%22%3A%22GetAll%22%2C%22param%22%3A%7B%7D%7D%7D",
+      "list": "topList.data.group[].toplist[]",
+      "name": "title",
+      "id": "topId",
+      "songs": {
+        "how": "jsonp",
+        "callback": "jsonpCallback",
+        "url": "https://c.y.qq.com/v8/fcg-bin/fcg_v8_toplist_cp.fcg",
+        "param": "topid="
+      }
+    },
+    "kugou": {
+      "how": "proxy",
+      "url": "http://mobilecdn.kugou.com/api/v3/rank/list?apiver=2&plat=0&area_code=1&version=9108",
+      "list": "data.info",
+      "name": "rankname",
+      "id": "rankid",
+      "songs": {
+        "how": "proxy",
+        "url": "http://mobilecdn.kugou.com/api/v3/rank/song",
+        "param": "rankid="
+      }
+    }
+  },
+  "proxy": ""
+}
