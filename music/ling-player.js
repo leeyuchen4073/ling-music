@@ -588,10 +588,9 @@ var LP = (function () {
     beforeClose: [],
     
     afterOpen: [],
+    
     _openGuard: null,
     _closeTimer: null,
-
-    _bound: false,
 
     mount(root) {
       const panel = LP.el("div", "mp-panel");
@@ -606,7 +605,6 @@ var LP = (function () {
       this.ui = { panel, clip };
 
       LP.mods.circle.setIdle(true);
-      this.bindWake(root);
 
       const sphere = LP.mods.circle.ui && LP.mods.circle.ui.wrap;
       if (sphere) {
@@ -615,14 +613,19 @@ var LP = (function () {
           this.toggle();
         });
       }
+
+      this.bindWake(sphere, panel);
       return this;
     },
 
-    bindWake(root) {
-      if (this._bound) return;
-      this._bound = true;
-      ["pointerdown", "touchstart", "mousemove"].forEach((name) => {
-        root.addEventListener(name, () => LP.mods.circle.setIdle(false), { passive: true });
+    bindWake(sphere, panel) {
+      const wake = () => LP.mods.circle.setIdle(false);
+      const moves = ["pointerdown", "touchstart", "mousemove"];
+      if (sphere) {
+        moves.forEach((name) => sphere.addEventListener(name, wake, { passive: true }));
+      }
+      ["pointerdown", "touchstart"].forEach((name) => {
+        panel.addEventListener(name, wake, { passive: true });
       });
     },
 
