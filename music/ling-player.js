@@ -6286,8 +6286,8 @@ var LP = (function () {
   };
 
   LP.boot = function boot_(opts) {
-    if (!styleReady()) { styleMissing(); return; }
-    return boot.mount(opts);
+    whenStyled(() => boot.mount(opts));
+    return LP;
   };
   LP.mods.boot = boot;
 
@@ -6342,9 +6342,25 @@ var LP = (function () {
     } catch (e) {  }
   }
 
+  function whenStyled(run) {
+    if (styleReady()) { run(); return; }
+    let tries = 0;
+    const timer = setInterval(() => {
+      tries += 1;
+      if (styleReady()) {
+        clearInterval(timer);
+        run();
+        return;
+      }
+      if (tries >= 40) {
+        clearInterval(timer);
+        styleMissing();
+      }
+    }, 250);
+  }
+
   function autoStart() {
-    if (!styleReady()) { styleMissing(); return; }
-    boot.mount(fromTag() || undefined);
+    whenStyled(() => boot.mount(fromTag() || undefined));
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => { setTimeout(autoStart, 0); });
