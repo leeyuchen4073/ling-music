@@ -6285,7 +6285,10 @@ var LP = (function () {
     },
   };
 
-  LP.boot = function boot_(opts) { return boot.mount(opts); };
+  LP.boot = function boot_(opts) {
+    if (!styleReady()) { styleMissing(); return; }
+    return boot.mount(opts);
+  };
   LP.mods.boot = boot;
 
   const TAG_MAP = {
@@ -6311,7 +6314,36 @@ var LP = (function () {
     return out;
   }
 
+  function styleReady() {
+    let probe = null;
+    try {
+      probe = document.createElement("div");
+      probe.className = "mp-style-probe";
+      document.body.append(probe);
+      return getComputedStyle(probe).position === "fixed";
+    } catch (e) {
+      return false;
+    } finally {
+      if (probe && probe.parentNode) probe.parentNode.removeChild(probe);
+    }
+  }
+
+  function styleMissing() {
+    try {
+      const tip = document.createElement("div");
+      tip.style.cssText =
+        "position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);" +
+        "font:13px/1.7 system-ui,-apple-system,sans-serif;color:#8a6a3c;text-align:center;" +
+        "padding:14px 18px;background:#fffdf7;border-radius:14px;" +
+        "border:1px solid rgba(150,122,88,.22);box-shadow:0 6px 20px rgba(60,45,30,.16);" +
+        "z-index:2147483647";
+      tip.textContent = "播放器的样式没加载出来，刷新一下试试";
+      document.body.append(tip);
+    } catch (e) {  }
+  }
+
   function autoStart() {
+    if (!styleReady()) { styleMissing(); return; }
     boot.mount(fromTag() || undefined);
   }
   if (document.readyState === "loading") {
