@@ -994,3 +994,5 @@
   white-space: nowrap;
 }
 #mp .mp-toast.is-in { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.mp-style-probe { position: fixed !important; width: 0; height: 0; left: -9999px; top: 0; }
